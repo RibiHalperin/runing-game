@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#efe7d6">
+<title>A Very Cool Running Game</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./js/vendor/three.module.min.js",
+  "three/addons/": "./js/vendor/addons/"
+} }
+</script>
+</head>
+<body>
+
+<!-- screens: only one has .on at a time (see js/ui.js go()) -->
+<section class="scr" id="sTitle"></section>
+<section class="scr" id="sName"></section>
+<section class="scr" id="sPerm"></section>
+
+<section class="scr" id="sWorld">
+  <div id="wHost"></div>
+  <div class="hudTop"><span class="chip" id="nameTop"></span><span class="chip" id="coinsTop">✦ 0</span><button class="ib" id="bSet" aria-label="Settings">⚙</button></div>
+  <div id="joy"><div id="joyK"></div></div>
+  <button class="btn talk" id="bTalk">💬 Talk</button>
+  <button class="btn walkBtn" id="bWalk">🚶 Walk</button>
+  <div class="loading" id="wLoading"><div class="spin"></div><p>Building the town…</p></div>
+</section>
+
+<section class="scr" id="sSetup"></section>
+
+<section class="scr" id="sWalk">
+  <canvas id="wMap"></canvas>
+  <div class="walkTop">
+    <div class="wRow"><b id="wTitle"></b><span class="tiny" id="srcInfo"></span></div>
+    <div class="stats small"><div><b id="hT">00:00</b><small>time</small></div><div><b id="hD">0 m</b><small>distance</small></div><div><b id="hS">0</b><small>steps</small></div><div><b id="hC">0</b><small>✦</small></div></div>
+    <div class="prog"><div id="pFill"></div><div id="pMarks"></div></div>
+    <div class="wRow"><span id="wObj"></span><span class="tiny">goal <span id="pGoal"></span></span></div>
+  </div>
+  <div class="walkBot">
+    <button class="ib big" id="bPause">⏸</button>
+    <button class="ib huge" id="bCam" aria-label="Camera">📷</button>
+    <button class="ib big" id="bStop" aria-label="End walk">■</button>
+  </div>
+  <div class="sprint" id="sprintOv"></div>
+  <div class="pause" id="pauseOv"><b>Paused</b><small>Tap to continue</small></div>
+  <div class="loading" id="wLoad"><div class="spin"></div><p id="wLoadTxt">Getting ready…</p><div id="wLoadBtns"></div></div>
+</section>
+
+<section class="scr" id="sEnd"></section>
+
+<!-- shared overlays -->
+<div id="bub"><span id="bubF"></span><div><b id="bubN"></b><p id="bubT"></p></div></div>
+<div id="cam"><video id="camV" playsinline muted></video><div class="camTop"><b id="camT"></b><button class="ib" id="camX">✕</button></div><p id="camErr"></p><button id="camShoot" aria-label="Take photo"></button></div>
+<div id="modal"><div id="mIn"></div></div>
+<div id="toast"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
