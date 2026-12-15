@@ -1,45 +1,40 @@
-# A Very Cool Running Game – v2 (new code base)
+# A Very Cool Running Game – v2.1
 
-Written from scratch on 15.12.2026 by Roni (Ribi's Claude), replacing the single-file v10.
-Art is placeholder. Story is a draft. Both live outside the code so they can change freely.
+v2.1 = the v10 game (24.11.2026), **exactly the same look and features**, split into organized files.
+Nothing was redesigned. The only real change: the player model is a file (assets/player.glb) instead of text inside the HTML.
 
 ## Run it
-It needs a small local web server (modules don't load from file://):
-- On a computer: in this folder run `python3 -m http.server 8000`, open http://localhost:8000
-- On a phone: it must be on https (GPS, camera and motion only work on https). Publish the folder anywhere static (GitHub Pages, Netlify, a Claude artifact).
-- Demo mode (Settings, or the checkbox before a walk) simulates walking, for testing on a computer.
-- Keyboard in town: W A S D / arrows, Shift to run.
+- Phone: GitHub Pages (https://ribihalperin.github.io/runing-game/). GPS, camera and steps need https.
+- Computer: in this folder run `python3 -m http.server 8000` and open http://localhost:8000
 
-## Where things are
-| File | What it does |
+## Files (loaded in this order by index.html)
+| File | What's inside |
 |---|---|
-| index.html | Page skeleton: every screen and overlay |
-| css/style.css | All styling. Colours are variables at the top |
-| data/story.js | Story, characters, chapters, walks, lines. **DRAFT, copied as-is from v10** |
-| data/town.js | Town layout: buildings, landmarks, NPC positions. Add `model: 'assets/x.glb'` to a building to use a real model |
-| js/main.js | Starts the game, back-button handling |
-| js/screens.js | Title, name, permissions, town HUD, walk setup, end of walk, settings |
-| js/world.js | 3D town: three.js renderer, player GLB + animations, joystick, camera, NPCs, labels |
-| js/town.js | Builds the placeholder town geometry and ground height |
-| js/walk.js | The walk: steps, GPS, stations (memory / task / find / call / sprint), rewards, saving |
-| js/map.js | Real streets route (OpenStreetMap / Overpass / OSRM, no API key) and the 2D walk map |
-| js/sensors.js | Step detector, GPS, camera permission, compass, screen wake lock |
-| js/camera.js | In-game camera (viewfinder + photo) |
-| js/audio.js | Sound effects, vibration, voices (phone's built-in voice) |
-| js/ui.js | Screen router, toast, modal, speech bubble |
-| js/state.js | Saved game (localStorage key `vcrg_v2`) |
-| js/vendor/ | three.js r170 (GLTFLoader included). No CDN needed |
-| assets/player.glb | Player model from v4 (animations: Idle_9, Walking, Running, Mirror_Viewing) |
+| css/style.css | All styling (v10) |
+| assets/player.glb | Player model (Idle_9, Walking, Running, Mirror_Viewing) |
+| assets/town-bin.js | OPTIONAL Meshy diorama town (empty now) |
+| assets/bokeh-glb.js | OPTIONAL Bokeh 3D model (empty now) |
+| js/config.js | Asset paths |
+| data/story.js | Story, characters, chapters, walks, shops, lines – DRAFT, edit freely |
+| js/art.js | All 2D art drawn in code (SVG) |
+| js/world3d.js | 3D town engine (WebGL), layout, buildings, interiors, GLB loader |
+| js/music.js | Generative music |
+| js/realmap.js | Real-street route + walk map |
+| js/camera.js | Camera, AR search, object recognition, WebXR |
+| js/voices.js | Voices (phone / Kokoro / cloud) |
+| js/core.js | State, helpers, sensors, screens, walk engine, settings, boot |
+| js/systems.js | Stages, quests, friendship, energy, shops, cinematics, guide |
+| js/flow-v9.js | v9 flow: opening, cat Bokeh, conversations, HUD, bag (Quests/Folder/Walking/Settings) |
+| js/fixes-v10.js | v10 playtest fixes |
 
-## Ported from v10
-Real-street route + map, step counting, GPS distance, stations along the route, calls with replies, sprints,
-beeps/vibration when close, comments on real places and street names, pause/stop, rewards, clues, chapter progress, saving.
+Note: later files still override some functions from earlier ones (that's how v9/v10 were built).
+When you change a behaviour, search all files for the function name and edit the LAST definition.
 
-## Not ported yet (next steps)
-- Object recognition for photo tasks (v10 used coco-ssd) – now any photo counts
-- AR search with WebXR on Android, camera lenses (hidden / echo), film
-- Kokoro free on-device AI voices (now the phone's built-in voice)
-- Interiors, shops, quests, friendship hearts, energy, notice board, journal/bag, character creator
-- Story cinematics, chapter-clear scenes, Bokeh (cat) model
-- PWA (manifest + service worker) for "add to home screen"
-- Real art: everything visual waits for the design language decision
+## Adding new models (Meshy etc.)
+The engine already loads animated GLB characters (the player) and the packed Meshy town.
+New models are added one by one in js/world3d.js – ask Claude to wire each new asset in.
+Put model files in assets/ (GLB). Keep each under a few MB so the phone loads fast.
+
+## Safety
+No API keys in the code. Cloud voices (OpenAI / ElevenLabs) only work if a player types their own key in Settings,
+and that key stays on their phone (localStorage). Maps use free OpenStreetMap services with no key.

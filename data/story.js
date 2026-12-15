@@ -1,6 +1,7 @@
-// STORY DATA — DRAFT (טיוטה). Copied as-is from the old version (v10, 24.11.2026).
-// Story, characters and systems are NOT final. Edit freely here, no code changes needed.
-// Old title in this draft: "The Missing Lantern of Little Bramble". Newer draft (Story Bible 16.11): Lumen Falls.
+// STORY DATA — DRAFT. Story, characters, chapters, walks, shops, lines. Edit freely; no code changes needed.
+// Lines 640-962 of the v10 single file (24.11.2026), moved here unchanged except where marked "v2.1".
+// ===================== STORY DATA — "The Missing Lantern of Little Bramble" =====================
+// Station types: call (NPC calls, quick replies) · find (AR search; lens: none|hidden|echo) · task (photograph a real object) · memory (Bokeh)
 const TASKS = {
   round:{p:'Photograph something ROUND', cls:['clock','sports ball','frisbee','pizza','donut','orange','cake','bowl','cup','stop sign','apple'], fb:'something round'},
   wheels:{p:'Photograph something with WHEELS', cls:['bicycle','car','motorcycle','bus','truck','train','skateboard','suitcase'], fb:'something with wheels'},
@@ -319,4 +320,6 @@ const ENDING = [
  ['grandma',LETTER2]];
 const VOICE={bokeh:[1.2,1.0],pim:[1.1,1.1],miri:[1.1,1.0],dot:[1.3,1.15],zalman:[.7,.8],twins:[1.6,1.2],petunia:[1.2,.95],noni:[.95,1.05],lou:[.9,.95],fennel:[1.35,1.15],moss:[.85,1.05],grandma:[1.05,.88]};
 
-export { TASKS, NPCS, STAGE_MIN, CHAPTERS, CLUES, SHARDS, DISTRICTS, REPAIRS, SHOP_CAMERA, SHOP_FOOD, SHOP_GIFTS, SHOP_CLOTHES, SHOP_HOME, BOARD_REQUESTS, BOKEH_BENCH_STORIES, BANTER, NAMED_LINES, STREET_FIRST, STREET_LINES, PLACE_LINES, PHOTO_LINES_BY_CLASS, DIARY, ENDING, VOICE };
+const AV = { skins:['#f7d7bd','#eab48f','#c98e62','#9a6440','#6b4228'], hairs:['#2e2622','#5a2e1b','#8a4a2c','#c4743a','#e0c27a','#a9a9a9','#d86a9a'],
+  coats:['#efb443','#6fae55','#4f86c6','#ee8fb3','#d8503f','#9a62a8'], styles:['short','braid','bun','curly','long'] };
+

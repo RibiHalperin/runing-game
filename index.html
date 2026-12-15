@@ -1,63 +1,86 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#efe7d6">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cool Running">
+<meta name="theme-color" content="#86c167">
 <title>A Very Cool Running Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Rubik:wght@400;500;700&family=Caveat:wght@600&display=swap">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="css/style.css">
-<script type="importmap">
-{ "imports": {
-  "three": "./js/vendor/three.module.min.js",
-  "three/addons/": "./js/vendor/addons/"
-} }
-</script>
 </head>
 <body>
-
-<!-- screens: only one has .on at a time (see js/ui.js go()) -->
-<section class="scr" id="sTitle"></section>
-<section class="scr" id="sName"></section>
-<section class="scr" id="sPerm"></section>
-
-<section class="scr" id="sWorld">
-  <div id="wHost"></div>
-  <div class="hudTop"><span class="chip" id="nameTop"></span><span class="chip" id="coinsTop">✦ 0</span><button class="ib" id="bSet" aria-label="Settings">⚙</button></div>
-  <div id="joy"><div id="joyK"></div></div>
-  <button class="btn talk" id="bTalk">💬 Talk</button>
-  <button class="btn walkBtn" id="bWalk">🚶 Walk</button>
-  <div class="loading" id="wLoading"><div class="spin"></div><p>Building the town…</p></div>
-</section>
-
-<section class="scr" id="sSetup"></section>
-
-<section class="scr" id="sWalk">
-  <canvas id="wMap"></canvas>
-  <div class="walkTop">
-    <div class="wRow"><b id="wTitle"></b><span class="tiny" id="srcInfo"></span></div>
-    <div class="stats small"><div><b id="hT">00:00</b><small>time</small></div><div><b id="hD">0 m</b><small>distance</small></div><div><b id="hS">0</b><small>steps</small></div><div><b id="hC">0</b><small>✦</small></div></div>
-    <div class="prog"><div id="pFill"></div><div id="pMarks"></div></div>
-    <div class="wRow"><span id="wObj"></span><span class="tiny">goal <span id="pGoal"></span></span></div>
+<div id="app">
+ <section class="scr" id="sIntro"></section>
+ <section class="scr" id="sOpening"></section>
+ <section class="scr formScr" id="sName"></section>
+ <section class="scr formScr" id="sPerm"></section>
+ <section class="scr formScr" id="sCreate"></section>
+ <section class="scr" id="sArrive"></section>
+ <section class="scr" id="sJournal"></section>
+ <section class="scr" id="sHello"></section>
+ <section class="scr" id="sWorld">
+  <canvas id="wgl"></canvas><div id="wLabels"></div><div id="wStg"></div><div id="wGoal"></div><div id="wPin"><span>▼</span></div><div id="wRoom"></div><div id="wZoom"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button></div>
+  <div class="wHud"><div class="chip" id="wCoins"></div><div class="chip" id="wFilm"></div><div style="flex:1"></div><button class="ib" id="wHint" aria-label="Hint from Bokeh"></button><button class="ib" id="wFeet" aria-label="Walk to move"></button><button class="ib" id="wSet" aria-label="Settings"></button></div>
+  <div class="bubble" id="wBub"></div>
+  <div class="wCtl"><div id="joy"><div id="joyK"></div></div><div class="wRight"><button id="wAct" class="wAct"></button><button id="wWalk" class="wWalk"></button><div class="row2"><button class="navb" id="wMapB"></button><button class="navb" id="wJournal"></button><button class="navb" id="wBag"></button><button class="navb" id="wQuest"></button></div></div></div>
+  <div id="wNo"><p>Your browser can't show the 3D world. Try Safari on iPhone.</p></div>
+ </section>
+ <section class="scr" id="sMap"></section>
+ <section class="scr" id="sStory"></section>
+ <section class="scr" id="sWalk">
+  <canvas id="scene"></canvas><div id="sprintOv"></div><canvas id="wmap"></canvas><div id="wZoomW"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">−</button></div><div class="vign"></div><div class="wLoad" id="wLoad"><div class="bkL" id="bkL"></div><p id="wLoadTxt">Bokeh is drawing a route on your real streets...</p><div class="row" id="wLoadBtns" style="width:100%;max-width:340px"></div></div>
+  <div class="walker" id="walker"></div><div class="buddy" id="buddyW"></div>
+  <div class="wTop">
+   <div class="wRow"><button class="ib" id="wBackW" aria-label="Back"></button><div class="stageCard"><span class="sw" id="wSw"></span><div><div class="sc-n" id="wStage"></div><div class="sc-t" id="wObj"></div></div></div><button class="demoC" id="wDemo">⚡ Demo</button></div>
+   <div class="hud"><div class="hp"><b id="hT">00:00</b><small>time</small></div><div class="hp"><b id="hD">0</b><small>meters</small></div><div class="hp"><b id="hS">0</b><small>steps</small></div><div class="hp gold"><b id="hC">0</b><small>sparkles</small></div></div>
   </div>
-  <div class="walkBot">
-    <button class="ib big" id="bPause">⏸</button>
-    <button class="ib huge" id="bCam" aria-label="Camera">📷</button>
-    <button class="ib big" id="bStop" aria-label="End walk">■</button>
+  <div class="bubble" id="bub"><div class="pf" id="bubF"></div><div><div class="bub-n" id="bubN"></div><p id="bubT"></p></div></div>
+  <div class="pauseOv" id="pauseOv">Paused</div>
+  <div class="wBot">
+   <div class="prog"><div class="prog-bar"><i id="pFill"></i><div id="pMarks"></div></div><div class="prog-l"><span id="pNow">0</span><span id="pGoal"></span></div></div>
+   <div class="ctl"><button class="rb" id="bCam" aria-label="Camera"></button><button class="rb big" id="bPause" aria-label="Pause"></button><button class="rb" id="bStop" aria-label="End"></button></div>
+   <div class="srcInfo" id="srcInfo"></div>
   </div>
-  <div class="sprint" id="sprintOv"></div>
-  <div class="pause" id="pauseOv"><b>Paused</b><small>Tap to continue</small></div>
-  <div class="loading" id="wLoad"><div class="spin"></div><p id="wLoadTxt">Getting ready…</p><div id="wLoadBtns"></div></div>
-</section>
+ </section>
+ <section class="scr" id="sEnd"></section>
+ <section class="scr" id="sInv"></section>
+ <section class="scr" id="sQuests"></section>
 
-<section class="scr" id="sEnd"></section>
-
-<!-- shared overlays -->
-<div id="bub"><span id="bubF"></span><div><b id="bubN"></b><p id="bubT"></p></div></div>
-<div id="cam"><video id="camV" playsinline muted></video><div class="camTop"><b id="camT"></b><button class="ib" id="camX">✕</button></div><p id="camErr"></p><button id="camShoot" aria-label="Take photo"></button></div>
-<div id="modal"><div id="mIn"></div></div>
-<div id="toast"></div>
-
-<script type="module" src="js/main.js"></script>
+ <div class="cam" id="cam">
+  <video id="vid" playsinline autoplay muted></video>
+  <div class="camFb"><div style="width:90px" id="camFbArt"></div><h2 style="color:#fff">Camera</h2><p id="camFbTxt"></p><button class="btn" id="camFbBtn" style="max-width:320px">Open the phone camera</button></div>
+  <div class="arItem" id="arItem"></div><div class="reticle" id="ret"><i></i></div><div class="arDir" id="arDir"></div><div class="camLens" id="camLens"></div><button class="btn sm xrBtn" id="xrBtn" style="display:none">Real AR</button>
+  <div class="camTop"><button class="rb" id="camX" aria-label="Close" style="width:50px;height:50px"></button><div class="camHint" id="camHint"></div></div>
+  <div class="camBot"><button class="shutter" id="shut" aria-label="Shoot"></button></div>
+  <div class="flash" id="flash"></div>
+ </div>
+ <div class="xrDom" id="xrDom"><p id="xrMsg"></p><button class="btn sm ghost" id="xrClose">Close AR</button></div>
+ <div class="modal" id="modal"><div id="mIn" style="width:100%;display:contents"></div></div>
+ <div class="confetti" id="confetti"></div>
+ <div id="toast"></div>
+ <input type="file" id="fileCam" accept="image/*" capture="environment" hidden>
+ <div class="grain"></div>
+</div>
+<script src="assets/town-bin.js" onerror=""></script>
+<script src="assets/bokeh-glb.js" onerror=""></script>
+<script src="js/config.js"></script>
+<script src="data/story.js"></script>
+<script src="js/art.js"></script>
+<script src="js/world3d.js"></script>
+<script src="js/music.js"></script>
+<script src="js/realmap.js"></script>
+<script src="js/camera.js"></script>
+<script src="js/voices.js"></script>
+<script src="js/core.js"></script>
+<script src="js/systems.js"></script>
+<script src="js/flow-v9.js"></script>
+<script src="js/fixes-v10.js"></script>
 </body>
 </html>
